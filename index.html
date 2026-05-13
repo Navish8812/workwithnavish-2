@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navish Kumar | Online Earning</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Poppins, Arial, Helvetica, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#080808;
+      --bg2:#141414;
+      --card:#171717;
+      --text:#ffffff;
+      --accent:#00e5c3;
+      --accent2:#7a5cff;
+      --neon:#00fff0;
+      --gradient:linear-gradient(135deg,#00e5c3,#7a5cff,#00bfff);
+    }
+
+    body{
+      background:radial-gradient(circle at top left,#151533 0%,#070711 35%,#040404 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    section{
+      padding:35px 14px;
+    }
+
+    h1,h2,h3{
+      line-height:1.3;
+    }
+
+    p{
+      color:#d0d0d0;
+      line-height:1.7;
+    }
+
+    .gradient-text{
+      font-weight:800;
+      background-size:300% 300%;
+      animation:gradientMove 6s ease infinite;
+      background:var(--gradient);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding-top:10px;
+    }
+
+    .hero-content{
+      max-width:650px;
+      padding:0;
+      margin-top:0;
+    }
+
+    .top-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:12px 18px;
+      border-radius:50px;
+      margin-bottom:8px;
+      backdrop-filter:blur(10px);
+    }
+
+    .hero h1{
+      font-weight:800;
+      margin-top:0;
+      animation:fadeUp 1s ease;
+      text-shadow:0 0 25px rgba(0,229,195,0.18);
+      font-size:1.7rem;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-weight:500;
+      animation:fadeUp 1.4s ease;
+      font-size:0.95rem;
+      margin-bottom:20px;
+    }
+
+    .btns{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 28px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+      border:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      box-shadow:0 0 25px rgba(0,229,195,0.35);
+      background:var(--gradient);
+      color:white;
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      background:rgba(255,255,255,0.04);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.03);
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:2.2rem;
+      margin-bottom:10px;
+    }
+
+    /* GLASS CARD */
+
+    .glass-card{
+      background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));
+      border:1px solid rgba(0,229,195,0.18);
+      border-radius:24px;
+      padding:28px;
+      backdrop-filter:blur(18px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.45), 0 0 30px rgba(0,229,195,0.08);
+      transition:0.3s;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 15px 40px rgba(0,229,195,0.18);
+      border-color:rgba(255,0,51,0.5);
+    }
+
+    /* ABOUT */
+
+    .about-wrapper{
+      text-align:center;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      align-items:center;
+    }
+
+    .coach-img{
+      box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 35px rgba(122,92,255,0.25);
+      width:100%;
+      border-radius:24px;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.1);
+    }
+
+    .coach-content h2{
+      margin-bottom:8px;
+    }
+
+    .coach-content p{
+      margin-bottom:8px;
+    }
+
+    /* STATS */
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .stat-card{
+      text-align:center;
+    }
+
+    .stat-card h2{
+      font-size:2rem;
+      margin:12px 0;
+    }
+
+    /* FEATURES */
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .feature-card i{
+      font-size:2rem;
+      margin-bottom:18px;
+      color:#ff4d4d;
+    }
+
+    .feature-card h3{
+      margin-bottom:10px;
+      font-size:1.1rem;
+    }
+
+    .feature-card p{
+      font-size:0.9rem;
+      line-height:1.6;
+    }
+
+    .testimonial-scroll{
+      display:flex;
+      overflow-x:auto;
+      gap:18px;
+      padding-bottom:10px;
+      scroll-snap-type:x mandatory;
+    }
+
+    .testimonial-scroll::-webkit-scrollbar{
+      display:none;
+    }
+
+    .testimonial-card{
+      min-width:260px;
+      padding:10px;
+      scroll-snap-align:center;
+      flex-shrink:0;
+    }
+
+    .testimonial-card img{
+      width:100%;
+      border-radius:18px;
+      display:block;
+    }
+
+    /* FAQ */
+
+    .faq-box{
+      margin-bottom:18px;
+    }
+
+    .faq-box h3{
+      margin-bottom:10px;
+      color:#ff5959;
+    }
+
+    /* CONTACT */
+
+    .contact-wrapper{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:30px;
+    }
+
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      padding:16px;
+      border-radius:14px;
+      border:none;
+      background:#101010;
+      color:white;
+      border:1px solid rgba(0,229,195,0.18);
+      font-size:1rem;
+    }
+
+    .contact-form textarea{
+      resize:none;
+      min-height:120px;
+    }
+
+    .contact-form button{
+      background:var(--gradient);
+      color:white;
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact-form button:hover{
+      transform:scale(1.02);
+    }
+
+    .footer{
+      text-align:center;
+      padding:50px 20px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer p{
+      margin:10px 0;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      margin-top:20px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#ff0033;
+      transform:translateY(-5px);
+    }
+
+    .floating-whatsapp{
+      animation:float 2.5s ease-in-out infinite;
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#25D366;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:1.7rem;
+      text-decoration:none;
+      z-index:999;
+      box-shadow:0 0 20px rgba(37,211,102,0.4);
+    }
+
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0px);
+      }
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);} 
+      50%{transform:translateY(-10px);} 
+      100%{transform:translateY(0px);} 
+    }
+
+    @media(min-width:768px){
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      .about-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .contact-wrapper{
+        grid-template-columns:1fr 1fr;
+      }
+
+      section{
+        padding:90px 8%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="top-badge" style="margin-bottom:10px;">
+        🚀 Online Earning Opportunity
+      </div>
+
+      <h1>
+        <span class="gradient-text">
+          Connect With 10,000+
+        </span>
+         People & Start Your Online Journey
+      </h1>
+
+      <p>
+        Learn affiliate marketing, freelancing, content systems and online skills with proper guidance & mentorship.
+      </p>
+
+      <div class="btns">
+
+        <a href="https://wa.me/916283042418?text=Hi%20Sir%20I%20Want%20Details" class="btn btn-primary">
+          WhatsApp Now
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Contact Form
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section>
+
+    <div class="about-wrapper">
+
+      <div class="coach-content" style="margin-top:30px;">
+
+      </div>
+
+      <div>
+        <img class="coach-img" src="https://i.postimg.cc/xdh6WMkG/Whats-App-Image-2025-12-06-at-9-42-17-PM.jpg" alt="Coach">
+      </div>
+
+      <div class="coach-content">
+
+        <h2 class="gradient-text" style="font-size:3rem;">Your Coach</h2>
+
+        <p style="font-size:1.25rem;font-weight:700;line-height:1.4;">Hi, I'm Navish Kumar</p>
+
+        <p>✅ Entrepreneur</p>
+        <p>💻 Freelancer</p>
+        <p>🎯 Online-Skills Coach</p>
+
+        <br>
+
+        <p>
+          🎯 My Mission:<br>
+          "Helping people build skills & financial freedom"
+        </p>
+
+        <br>
+
+        <a href="https://wa.me/916283042418?text=Hi%20Sir%20I%20Want%20Details" class="btn btn-primary">
+          Connect on WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section>
+
+    <div class="section-title" data-aos="fade-up">
+      <h2>Know Your Coach</h2>
+      <p>Growth Through Skills & Guidance</p>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="glass-card stat-card">
+        <h2 class="gradient-text">3 Years+</h2>
+        <p>Experience</p>
+      </div>
+
+      <div class="glass-card stat-card">
+        <h2 class="gradient-text">1000+</h2>
+        <p>Entrepreneurs Reached</p>
+      </div>
+
+      <div class="glass-card stat-card">
+        <h2 class="gradient-text">Now It's</h2>
+        <p>Your Time 🚀</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section>
+
+    <div class="section-title" data-aos="fade-up">
+      <h2>What You Will Get</h2>
+      <p>Everything You Need To Start</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="glass-card feature-card">
+        <i class="fa-brands fa-whatsapp"></i>
+        <h3>Instant Connection</h3>
+        <p>Direct WhatsApp access to me</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <i class="fa-solid fa-book"></i>
+        <h3>Complete Access</h3>
+        <p>Proven step-by-step training system</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Daily Mentorship</h3>
+        <p>24/7 support & community access</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <i class="fa-solid fa-money-bill-trend-up"></i>
+        <h3>Start Earning</h3>
+        <p>Begin from Week 1 confidently</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Success Feedbacks</h2>
+      <p>Real Results & Testimonials</p>
+    </div>
+
+    <div class="testimonial-scroll">
+
+      <div class="testimonial-card glass-card">
+        <img src="https://i.postimg.cc/1X9wT3KM/IMG-4616.jpg" alt="testimonial">
+      </div>
+
+      <div class="testimonial-card glass-card">
+        <img src="https://i.postimg.cc/h4pdvgrb/IMG-4617.jpg" alt="testimonial">
+      </div>
+
+      <div class="testimonial-card glass-card">
+        <img src="https://i.postimg.cc/SRvRrS1F/IMG-4614.jpg" alt="testimonial">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section>
+
+    <div class="section-title" data-aos="fade-up">
+      <h2>Frequently Asked Questions</h2>
+      <p>Common Questions About Affiliate Marketing</p>
+    </div>
+
+    <div class="glass-card faq-box">
+      <h3>How much time do I need daily?</h3>
+      <p>1–2 hours daily with consistency is enough to start learning and improving.</p>
+    </div>
+
+    <div class="glass-card faq-box">
+      <h3>Do I need experience?</h3>
+      <p>No, beginners can also start and learn step by step.</p>
+    </div>
+
+    <div class="glass-card faq-box">
+      <h3>Is it safe & legal?</h3>
+      <p>Yes, affiliate marketing and skill-based online work are legal.</p>
+    </div>
+
+    <div class="glass-card faq-box">
+      <h3>Will I get support?</h3>
+      <p>Yes, guidance & mentorship support will be provided.</p>
+    </div>
+
+  </section>
+
+  <!-- FINAL CTA -->
+
+  <section>
+
+    <div class="glass-card" style="text-align:center;">
+
+      <h2 class="gradient-text">
+        Ready to Transform Your Life?
+      </h2>
+
+      <br>
+
+      <p>
+        Join thousands on their journey to financial independence.
+      </p>
+
+      <br>
+
+      <h3>📲 How to Start?</h3>
+
+      <br>
+
+      <p>Simply message me on WhatsApp:</p>
+
+      <br>
+
+      <p>📝 Name: Full Name</p>
+      <p>🎂 Age: Your Age</p>
+      <p>💼 Profession: Current Status</p>
+
+      <br>
+
+      <p>📌 Save My Number: 6283042418</p>
+
+      <br>
+
+      <a href="https://wa.me/916283042418?text=Hi%20Sir%20I%20Want%20Details" class="btn btn-primary">
+        📲 Message on WhatsApp Now
+      </a>
+
+      <br><br>
+
+      <h3>⏳ Within 24 Hours:</h3>
+
+      <br>
+
+      <p>✓ Complete Details</p>
+      <p>✓ Clear Roadmap</p>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title" data-aos="fade-up">
+      <h2>Contact Form</h2>
+      <p>Fill The Form To Connect</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <form class="glass-card contact-form" id="contactForm">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="number" name="age" placeholder="Your Age" required>
+
+        <input type="text" name="profession" placeholder="Profession" required>
+
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <textarea name="message" placeholder="Message"></textarea>
+
+        <button type="submit">
+          Submit Form
+        </button>
+
+      </form>
+
+      <div class="glass-card">
+
+        <h2 class="gradient-text">Stay Connected 📸</h2>
+
+        <br>
+
+        <p>Connect Directly On WhatsApp</p>
+
+        <br>
+
+        <p>🔒 Privacy Policy</p>
+
+        <br>
+
+        <p>
+          🌟 Empower with skills • 🌈 Support every vision • 🚀 Dreams to direction
+        </p>
+
+        <br>
+
+        <p>
+          ❤️ With Strength & Sincerity,<br>
+          Navish Kumar
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <h2 class="gradient-text">Navish Kumar</h2>
+
+    <div class="socials">
+
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="https://wa.me/916283042418?text=Hi%20Sir%20I%20Want%20Details"><i class="fab fa-whatsapp"></i></a>
+
+    </div>
+
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+
+  <a class="floating-whatsapp" href="https://wa.me/916283042418?text=Hi%20Sir%20I%20Want%20Details">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JS -->
+
+  <script>
+
+    // GOOGLE SHEET FORM
+
+    const scriptURL = ''; // Paste Google Apps Script Web App URL Here
+
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', e => {
+
+      e.preventDefault();
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: new FormData(form)
+      })
+      .then(response => {
+        alert('Form Submitted Successfully!');
+        form.reset();
+      })
+      .catch(error => {
+        alert('Something went wrong!');
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
